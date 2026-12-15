@@ -46,7 +46,6 @@ body {
   border-radius: 50%;
   background: hsl(320 55% 12%);
   opacity: 0;
-  pointer-events: none;
 }
 
 .name {
@@ -56,7 +55,6 @@ body {
   z-index: 2;
   transform: translate(-50%, -50%);
   opacity: 0;
-  pointer-events: none;
   white-space: nowrap;
   font-family: "Noto Serif SC", "Noto Serif", Georgia, serif;
   font-weight: 700;
