@@ -3,21 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Endless Runner</title>
-  <link rel="stylesheet" href="stylex.css">
-  <style>
-    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #87CEEB; }
-    canvas { border: 2px solid #333; border-radius: 50px; background: linear-gradient(to bottom, #87CEEB 0%, #fb98fb 70%, #8b2276 100%); }
-  </style>
+  <title>Cat Besta</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas id="gameCanvas" width=1600 height=600></canvas>
-  <script src="game.js"></script>
-
-  <div class="quadrado"></div>
-  <div class="quadrado1"></div>
-  
-  <p id="controles">controles: SPACE - pular, C - mudar skin, I - i am the storm, P - pausar, R - reiniciar, T - adicionar pontos, D - dash</p>
-
+  <input type="checkbox" id="toggle">
+  <main class="stage">
+    <label for="toggle" class="liquid" aria-label="Clique no coração"></label>
+    <span class="core"></span>
+    <h1 class="name">𝕮𝖆𝖙 𝕭𝖊𝖘𝖙𝖆</h1>
+  </main>
 </body>
 </html>
