@@ -1,0 +1,160 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: hsl(320 55% 12%);
+  overflow: hidden;
+}
+
+#toggle {
+  display: none;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+}
+
+.liquid {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200px;
+  height: 200px;
+  margin: -100px 0 0 -100px;
+  scale: 1.8;
+  background: hsl(4 72% 50%);
+  clip-path: path("M100 45 C118 10 185 5 178 40 C190 60 196 100 186 120 C180 150 140 175 100 190 C60 175 20 150 14 120 C4 100 4 65 22 40 C12 12 88 10 100 45 Z");
+  cursor: pointer;
+}
+
+.core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  margin: -150px 0 0 -150px;
+  border-radius: 50%;
+  background: hsl(320 55% 12%);
+  opacity: 0;
+}
+
+.name {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  white-space: nowrap;
+  font-family: "Noto Serif SC", "Noto Serif", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  letter-spacing: 0.08em;
+  color: hsl(180 70% 66%);
+  text-shadow: 0 0 18px hsl(180 70% 50% / 0.45);
+}
+
+#toggle:checked ~ .stage .liquid {
+  pointer-events: none;
+  animation:
+    tremer 0.7s ease-in-out forwards,
+    liquefazer 1.8s cubic-bezier(0.65, 0, 0.35, 1) 2.2s forwards;
+}
+
+#toggle:checked ~ .stage .name {
+  animation: revelar 1.2s ease 0.6s forwards;
+}
+
+#toggle:checked ~ .stage .core {
+  animation: aparecer 0.7s ease 4.1s forwards;
+}
+
+@keyframes tremer {
+  0%,
+  100% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  10% {
+    rotate: -5deg;
+    translate: -4px 0;
+  }
+  20% {
+    rotate: 5deg;
+    translate: 4px 0;
+  }
+  30% {
+    rotate: -5deg;
+    translate: -4px 0;
+  }
+  40% {
+    rotate: 5deg;
+    translate: 4px 0;
+  }
+  50% {
+    rotate: -3deg;
+    translate: -2px 0;
+  }
+  60% {
+    rotate: 3deg;
+    translate: 2px 0;
+  }
+  70% {
+    rotate: -1deg;
+    translate: 0 0;
+  }
+  80% {
+    rotate: 1deg;
+  }
+}
+
+@keyframes revelar {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    letter-spacing: 0.5em;
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    letter-spacing: 0.08em;
+  }
+}
+
+@keyframes liquefazer {
+  0% {
+    clip-path: path("M100 45 C118 10 185 5 178 40 C190 60 196 100 186 120 C180 150 140 175 100 190 C60 175 20 150 14 120 C4 100 4 65 22 40 C12 12 88 10 100 45 Z");
+    rotate: 0deg;
+  }
+  35% {
+    rotate: -12deg;
+  }
+  70% {
+    rotate: 8deg;
+  }
+  100% {
+    clip-path: path("M100 10 C132.16 10 161.86 27.15 177.94 55 C194.02 82.85 194.02 117.15 177.94 145 C161.86 172.85 132.16 190 100 190 C67.84 190 38.14 172.85 22.06 145 C5.98 117.15 5.98 82.85 22.06 55 C38.14 27.15 67.84 10 100 10 Z");
+    rotate: 0deg;
+  }
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
